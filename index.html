@@ -2,170 +2,207 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050817">
-<title>TV آرام | صفحه محافظ تلویزیون</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030817">
+<title>TV آرام | محافظ صفحه هوشمند</title>
 <style>
-:root{--accent:#36b9ff;--bg:#050817;--text:#f4f8ff}
+:root{--accent:#38baff;--panel:#07152be8;--line:#ffffff20}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
-body{background:radial-gradient(ellipse at 50% 110%,#102b58 0%,#071329 42%,#030611 100%)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030817;color:#f4f8ff;font-family:Tahoma,Arial,sans-serif}
+body{background:#030817}
 #scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.32) 100%)}
-.content{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;pointer-events:none;transition:opacity .7s}
-.brand{font-size:clamp(12px,1.3vw,17px);letter-spacing:5px;color:#b9dfff;opacity:.72;margin-bottom:26px}
-h1{font-size:clamp(25px,4.2vw,58px);line-height:1.55;margin:0 0 12px;font-weight:700;text-shadow:0 5px 35px #0b84ff55}
-.subtitle{font-size:clamp(13px,1.5vw,19px);color:#c3d6f1;opacity:.83;line-height:2}
-.clock-wrap{margin-top:24px;padding:12px 30px 16px;border:1px solid #ffffff17;border-radius:26px;background:linear-gradient(135deg,#ffffff0b,#ffffff03);backdrop-filter:blur(12px);box-shadow:0 12px 50px #0003}
-.clock{font-size:clamp(64px,11vw,142px);font-weight:300;letter-spacing:5px;line-height:1.12;text-shadow:0 0 34px #43baff66;font-variant-numeric:tabular-nums;transition:font-size .25s}
-.clock .seconds{font-size:.43em;opacity:.78;letter-spacing:2px}
-.date{font-size:clamp(13px,1.5vw,19px);color:#c4d8f3;margin-top:12px;letter-spacing:.5px}
-.clock-label{font-size:10px;letter-spacing:4px;color:#9eb9da;opacity:.7;margin-bottom:8px}
-.status{position:absolute;z-index:3;bottom:25px;left:28px;display:flex;gap:9px;align-items:center;color:#a9c5e5;font-size:11px;opacity:.7}
+.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,#0007 100%)}
+.content{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(15px,3vw,40px);pointer-events:none;transition:opacity .5s}
+.brand{font-size:clamp(11px,1.3vw,17px);letter-spacing:5px;color:#c5e5ff;opacity:.72;margin-bottom:clamp(10px,2vh,25px)}
+h1{font-size:clamp(22px,3.8vw,54px);line-height:1.55;margin:0 0 8px;font-weight:700;text-shadow:0 5px 35px #0b84ff55}
+.subtitle{font-size:clamp(12px,1.4vw,18px);color:#c3d6f1;opacity:.83;line-height:1.9}
+.clock-wrap{margin-top:clamp(15px,3vh,30px);padding:clamp(9px,1.6vw,18px) clamp(20px,4vw,48px);border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(135deg,#ffffff10,#ffffff03);backdrop-filter:blur(14px);box-shadow:0 12px 55px #0004}
+.clock-label{font-size:10px;letter-spacing:4px;color:#a8c8ed;opacity:.75;margin-bottom:7px}
+.clock{font-size:clamp(65px,11vw,150px);font-weight:300;letter-spacing:5px;line-height:1.12;text-shadow:0 0 34px #43baff66;font-variant-numeric:tabular-nums;white-space:nowrap;transition:font-size .25s}
+.clock .seconds{font-size:.4em;opacity:.76;letter-spacing:1px}
+.date{font-size:clamp(12px,1.4vw,18px);color:#c4d8f3;margin-top:10px}
+.status{position:absolute;z-index:3;bottom:20px;left:22px;display:flex;gap:8px;align-items:center;color:#b5cce8;font-size:11px;opacity:.75}
 .dot{width:7px;height:7px;border-radius:50%;background:#55e6ae;box-shadow:0 0 12px #55e6ae}
-.panel{position:absolute;z-index:5;top:18px;right:18px;width:min(330px,calc(100vw - 36px));padding:17px;border:1px solid #ffffff20;border-radius:20px;background:#071326c9;backdrop-filter:blur(22px);box-shadow:0 15px 50px #0007;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.35s}
-.panel.open{transform:translateY(0);opacity:1;pointer-events:auto}
-.panel h2{font-size:15px;margin:0 0 14px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-button,select{font:inherit;color:#eaf5ff;background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;padding:11px 9px;cursor:pointer;transition:.2s}
-button:hover,select:hover{background:#ffffff20;border-color:#65c7ff88;transform:translateY(-1px)}
+.menu{position:absolute;z-index:7;top:16px;left:16px;border-radius:50%;width:48px;height:48px;padding:0;font-size:20px;background:#071326a8;backdrop-filter:blur(15px)}
+.panel{position:absolute;z-index:6;top:16px;right:16px;bottom:16px;width:min(390px,calc(100vw - 32px));padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(24px);box-shadow:0 15px 50px #0008;transform:translateX(15px);opacity:0;pointer-events:none;transition:.3s;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#42617d transparent}
+.panel.open{transform:translateX(0);opacity:1;pointer-events:auto}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-16px;background:#07152bf2;padding:10px 0 13px;z-index:2}
+.panel h2{font-size:16px;margin:0}
+.close{width:38px;height:38px;padding:0;font-size:18px}
+.group{border-top:1px solid #ffffff16;padding-top:13px;margin-top:12px}
+.group h3{font-size:12px;color:#8fd3ff;margin:0 0 10px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,select,input{font:inherit;color:#eaf5ff;background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;padding:10px 9px;min-height:42px}
+button{cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+button:hover,select:hover{background:#ffffff20;border-color:#65c7ff88}
 button:active{transform:scale(.97)}
 button.primary{background:linear-gradient(120deg,#0879db,#5147db);border:0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;font-size:12px;color:#c3d6f1}
-select{padding:8px;max-width:145px}
-.hint{font-size:10px;line-height:1.8;color:#8da8c8;margin-top:13px}
-.menu{position:absolute;z-index:6;top:18px;left:18px;border-radius:50%;width:44px;height:44px;padding:0;font-size:19px;background:#07132688;backdrop-filter:blur(15px)}
-.toast{position:absolute;z-index:8;bottom:25px;right:50%;transform:translate(50%,20px);padding:10px 16px;border-radius:30px;background:#071326e8;border:1px solid #ffffff22;font-size:12px;opacity:0;transition:.3s;pointer-events:none}
+button.active{border-color:var(--accent);background:#168bd533}
+.row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(120px,1.2fr);align-items:center;gap:10px;margin:10px 0;font-size:12px;color:#c3d6f1}
+select,input[type=text]{width:100%;min-width:0;padding:9px}
+input[type=range]{width:100%;accent-color:var(--accent);padding:0;min-height:28px}
+.value{font-size:11px;color:#91b7d9;text-align:left;direction:ltr}
+.hint{font-size:10px;line-height:1.9;color:#91a9c5;margin-top:12px}
+.toast{position:absolute;z-index:9;bottom:22px;right:50%;transform:translate(50%,20px);padding:10px 16px;border-radius:30px;background:#071326ed;border:1px solid #ffffff25;font-size:12px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translate(50%,0)}
 .hidden-ui .content,.hidden-ui .status,.hidden-ui .menu{opacity:0}
 .hidden-ui .panel{opacity:0;pointer-events:none}
-@media(max-width:600px){.panel{top:70px;right:12px}.menu{top:12px;left:12px}.status{bottom:13px;left:13px}}
+@media(max-width:600px){.panel{top:68px;right:10px;bottom:10px;width:calc(100vw - 20px)}.menu{top:10px;left:10px}.status{bottom:10px;left:10px}.clock{letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="scene"></canvas><div class="vignette"></div>
+<canvas id="scene" aria-label="پس‌زمینه متحرک محافظ صفحه"></canvas><div class="vignette" id="vignette"></div>
 <main class="content" id="content">
-  <div class="brand">T V &nbsp; A R A M</div>
-  <h1>وقتی تلویزیون در حال استفاده نیست،<br>این صفحه نمایش داده می‌شود.</h1>
-  <div class="subtitle">برای آرامش تصویر و کاهش نمایش ثابت، موج‌ها همیشه در حرکت‌اند.</div>
-  <div class="clock-wrap"><div class="clock-label">LOCAL TIME</div><div class="clock" id="clock">۰۰:۰۰</div><div class="date" id="date"></div></div>
+ <div class="brand" id="brand">T V &nbsp; A R A M</div>
+ <h1 id="mainTitle">وقتی تلویزیون در حال استفاده نیست،<br>این صفحه نمایش داده می‌شود.</h1>
+ <div class="subtitle" id="subtitle">یک فضای آرام، با موج‌های نرم و رنگ‌های زنده.</div>
+ <div class="clock-wrap" id="clockWrap">
+  <div class="clock-label" id="clockLabel">LOCAL TIME</div>
+  <div class="clock" id="clock">۰۰:۰۰</div>
+  <div class="date" id="date"></div>
+ </div>
 </main>
-<button class="menu" id="menuBtn" aria-label="تنظیمات">☰</button>
-<section class="panel" id="panel">
-  <h2>⚙️ مرکز کنترل TV آرام</h2>
+<button class="menu" id="menuBtn" aria-label="باز کردن تنظیمات">☰</button>
+<section class="panel" id="panel" aria-label="مرکز کنترل">
+ <div class="panel-head"><h2>⚙️ مرکز کنترل TV آرام</h2><button class="close" id="closeBtn" aria-label="بستن">×</button></div>
+ <div class="group">
+  <h3>🎮 کنترل سریع</h3>
   <div class="controls">
-    <button class="primary" id="fullBtn">⛶ تمام‌صفحه</button>
-    <button id="hideBtn">◉ مخفی‌کردن کنترل‌ها</button>
-    <button id="motionBtn">〰 توقف موج</button>
-    <button id="clockBtn">◷ ساعت: روشن</button>
-    <button id="dateBtn">📅 تاریخ: روشن</button>
-    <button id="secondsBtn">⏱ ثانیه: روشن</button>
-    <button id="formatBtn">🕒 قالب ۲۴ ساعته</button>
-    <button id="dimBtn">☾ حالت کم‌نور</button>
-    <button id="brightnessDown">🔅 نور کمتر</button>
-    <button id="brightnessUp">🔆 نور بیشتر</button>
-    <button id="waveDown">〰 موج آرام‌تر</button>
-    <button id="waveUp">〰 موج سریع‌تر</button>
-    <button id="starsBtn">✦ ستاره‌ها: روشن</button>
-    <button id="minimalBtn">▣ حالت مینیمال</button>
-    <button id="resetBtn">↺ بازنشانی همه</button>
+   <button class="primary" id="fullBtn">⛶ تمام‌صفحه</button><button id="hideBtn">◉ مخفی‌کردن کنترل‌ها</button>
+   <button id="motionBtn">Ⅱ توقف انیمیشن</button><button id="randomBtn">🎲 ظاهر تصادفی</button>
+   <button id="resetBtn">↺ بازنشانی همه</button><button id="minimalBtn">▣ حالت مینیمال</button>
   </div>
-  <div class="row"><label for="colorMode">رنگ موج</label><select id="colorMode"><option value="rainbow">رنگین‌کمانی 🌈</option><option value="blue">آبی PS 💙</option><option value="purple">بنفش 💜</option><option value="green">سبز 💚</option><option value="sunset">غروب 🌅</option><option value="ice">یخی 🧊</option><option value="gold">طلایی ✨</option></select></div>
-  <div class="row"><label for="speed">سرعت موج</label><select id="speed"><option value=".25">خیلی خیلی آرام</option><option value=".45">خیلی آرام</option><option value=".8" selected>متعادل</option><option value="1.25">سریع</option><option value="1.8">خیلی سریع</option></select></div>
+ </div>
+ <div class="group">
+  <h3>🌊 ظاهر و انیمیشن</h3>
+  <div class="row"><label for="sceneMode">نوع پس‌زمینه</label><select id="sceneMode"><option value="waves">موج‌های PS مانند</option><option value="aurora">شفق قطبی</option><option value="horizon">افق نورانی</option><option value="orbit">مدارهای نوری</option><option value="calm">آرام و ساده</option></select></div>
+  <div class="row"><label for="colorMode">پالت رنگ</label><select id="colorMode"><option value="rainbow">رنگین‌کمانی 🌈</option><option value="blue">آبی پلی‌استیشن 💙</option><option value="purple">بنفش 💜</option><option value="green">سبز 💚</option><option value="sunset">غروب 🌅</option><option value="ice">یخی 🧊</option><option value="gold">طلایی ✨</option><option value="pink">صورتی 🌸</option><option value="mono">سفید و نقره‌ای</option></select></div>
+  <div class="row"><label for="speed">سرعت موج</label><div><input id="speed" type="range" min=".15" max="2" step=".05" value=".8"><div class="value" id="speedVal">0.80×</div></div></div>
+  <div class="row"><label for="amplitude">ارتفاع موج</label><div><input id="amplitude" type="range" min="20" max="160" value="85"><div class="value" id="ampVal">85٪</div></div></div>
+  <div class="row"><label for="density">تعداد لایه‌ها</label><div><input id="density" type="range" min="1" max="9" value="5"><div class="value" id="densityVal">۵ لایه</div></div></div>
+  <div class="row"><label for="glow">درخشش نور</label><div><input id="glow" type="range" min="0" max="100" value="65"><div class="value" id="glowVal">۶۵٪</div></div></div>
+  <div class="controls"><button id="starsBtn">✦ ستاره‌ها: روشن</button><button id="sparkBtn">✧ ذرات نور: روشن</button><button id="cycleBtn">🌈 چرخه رنگ: خاموش</button><button id="directionBtn">⇄ جهت موج: عادی</button></div>
+ </div>
+ <div class="group">
+  <h3>⏰ ساعت و تاریخ</h3>
+  <div class="controls"><button id="clockBtn">◷ ساعت: روشن</button><button id="dateBtn">📅 تاریخ: روشن</button><button id="secondsBtn">⏱ ثانیه: روشن</button><button id="formatBtn">🕒 قالب ۲۴ ساعته</button></div>
   <div class="row"><label for="clockSize">اندازه ساعت</label><select id="clockSize"><option value="small">کوچک</option><option value="normal" selected>معمولی</option><option value="large">بزرگ</option><option value="huge">خیلی بزرگ</option></select></div>
-  <div class="row"><label for="autoDim">تایمر کم‌نورشدن</label><select id="autoDim"><option value="0">خاموش</option><option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="60">۱ ساعت</option></select></div>
-  <div class="hint">کلیدها: F تمام‌صفحه · H مخفی‌کردن کنترل‌ها · جهت چپ و راست تغییر رنگ. این صفحه محافظ نرم‌افزاری است و جایگزین تنظیمات محافظ صفحهٔ خود تلویزیون نیست.</div>
+  <div class="row"><label for="clockStyle">سبک ساعت</label><select id="clockStyle"><option value="glass">شیشه‌ای</option><option value="plain">ساده</option><option value="neon">نئونی</option><option value="outline">ظریف</option></select></div>
+  <div class="row"><label for="clockPosition">جای ساعت</label><select id="clockPosition"><option value="center">وسط صفحه</option><option value="upper">بالای متن</option><option value="lower">پایین صفحه</option></select></div>
+  <div class="row"><label for="dateStyle">نمایش تاریخ</label><select id="dateStyle"><option value="full">کامل شمسی</option><option value="short">کوتاه شمسی</option><option value="gregorian">میلادی</option></select></div>
+ </div>
+ <div class="group">
+  <h3>✨ متن و نمایش</h3>
+  <div class="row"><label for="customTitle">متن اصلی</label><input id="customTitle" type="text" maxlength="90" value="وقتی تلویزیون در حال استفاده نیست، این صفحه نمایش داده می‌شود."></div>
+  <div class="row"><label for="customSubtitle">متن زیرعنوان</label><input id="customSubtitle" type="text" maxlength="100" value="یک فضای آرام، با موج‌های نرم و رنگ‌های زنده."></div>
+  <div class="controls"><button id="titleBtn">✎ اعمال متن</button><button id="statusBtn">● وضعیت: روشن</button><button id="brandBtn">T V A R A M: روشن</button><button id="vignetteBtn">◉ سایه کناری: روشن</button></div>
+ </div>
+ <div class="group">
+  <h3>🌙 نور و زمان‌بندی</h3>
+  <div class="row"><label for="brightness">روشنایی صفحه</label><div><input id="brightness" type="range" min="25" max="120" value="100"><div class="value" id="brightnessVal">۱۰۰٪</div></div></div>
+  <div class="row"><label for="autoDim">کم‌نورشدن خودکار</label><select id="autoDim"><option value="0">خاموش</option><option value="1">۱ دقیقه (آزمایشی)</option><option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="60">۱ ساعت</option></select></div>
+  <div class="row"><label for="autoHide">مخفی‌کردن کنترل‌ها</label><select id="autoHide"><option value="0">دستی</option><option value="10">۱۰ ثانیه</option><option value="30">۳۰ ثانیه</option><option value="60">۱ دقیقه</option></select></div>
+  <div class="controls"><button id="dimBtn">☾ کم‌نورکردن</button><button id="wakeBtn">☀ نور عادی</button></div>
+ </div>
+ <div class="hint">میانبرها: F تمام‌صفحه · H مخفی‌کردن کنترل‌ها · Space توقف/ادامه موج · کلیدهای جهت‌نما تغییر رنگ. برای جلوگیری از سوختگی پنل، تنظیمات محافظ صفحه و خاموش‌شدن خودکار خود تلویزیون را نیز فعال کن.</div>
 </section>
-<div class="status"><span class="dot"></span><span>حالت محافظ صفحه فعال است</span></div>
-<div class="toast" id="toast"></div>
+<div class="status" id="status"><span class="dot"></span><span>حالت محافظ صفحه فعال است</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
-let w=0,h=0,t=0,running=true,showClock=true,dim=false,hue=205,speed=.8,mode='rainbow',hidden=false;
+(()=>{
+'use strict';
 const $=id=>document.getElementById(id);
-function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0)}
+const canvas=$('scene'),ctx=canvas.getContext('2d');
+const state={w:0,h:0,t:0,running:true,mode:'waves',palette:'rainbow',hue:205,speed:.8,amp:85,density:5,glow:65,stars:true,sparks:true,cycle:false,reverse:false,brightness:100,showClock:true,showDate:true,seconds:true,h24:true,clockSize:'normal',clockStyle:'glass',clockPosition:'center',dateStyle:'full',minimal:false,showStatus:true,showBrand:true,showVignette:true,dim:false,hidden:false};
+let raf=0,clockTimer=0,toastTimer=0,dimTimer=0,hideTimer=0;
+function resize(){const d=Math.min(devicePixelRatio||1,2);state.w=innerWidth;state.h=innerHeight;canvas.width=Math.round(state.w*d);canvas.height=Math.round(state.h*d);canvas.style.width=state.w+'px';canvas.style.height=state.h+'px';ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
-function palette(i){
- if(mode==='blue')return 195+i*16;
- if(mode==='purple')return 255+i*13;
- if(mode==='green')return 115+i*15;
- if(mode==='sunset')return 15+i*35;
- if(mode==='ice')return 175+i*17;
- if(mode==='gold')return 38+i*9;
- return (hue+i*48)%360;
-}
+function hueFor(i){let p=state.palette;if(state.cycle)return (state.hue+i*43+state.t*18)%360;const maps={blue:205,purple:270,green:135,sunset:25,ice:185,gold:43,pink:325,mono:210,rainbow:state.hue};return (maps[p]+i*(p==='mono'?0:13))%360}
+function color(i,alpha=1,light=60){if(state.palette==='mono'&&!state.cycle)return `hsla(205,18%,${light}%,${alpha})`;return `hsla(${hueFor(i)},100%,${light}%,${alpha})`}
+function waveY(x,b,phase){const nx=x/Math.max(1,state.w),amp=state.h*state.amp/1000;return state.h*(.56+b*.045)+Math.sin(nx*5.2+phase)*amp+Math.sin(nx*9.1-phase*.7+b)*amp*.25}
 function draw(){
- if(running)t+=.008*speed;
+ const w=state.w,h=state.h;if(!w||!h)return;
+ if(state.running)state.t+=.008*state.speed;
  ctx.clearRect(0,0,w,h);
  const bg=ctx.createRadialGradient(w*.5,h*.75,0,w*.5,h*.5,Math.max(w,h)*.8);
- bg.addColorStop(0,dim?'#071225':'#0a1c3b');bg.addColorStop(1,'#02040d');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- if(starsOn){for(let i=0;i<42;i++){const x=((i*197.3)%w),y=((i*91.7)%Math.max(1,h*.52));const a=.15+.35*(.5+.5*Math.sin(t*1.8+i));ctx.fillStyle=`rgba(210,230,255,${a})`;ctx.beginPath();ctx.arc(x,y,(i%3)*.35+.55,0,Math.PI*2);ctx.fill()}}
- // Several flowing, overlapping PS-inspired ribbons
- const bands=5;
- for(let b=0;b<bands;b++){
-   const base=h*(.57+b*.075),amp=h*(.075+b*.012),phase=t*(.72+b*.075)+b*1.12;
-   ctx.beginPath();
-   for(let x=0;x<=w+8;x+=5){
-     const nx=x/w;
-     const y=base+Math.sin(nx*5.2+phase)*amp+Math.sin(nx*9.1-phase*.7+b)*amp*.28;
-     if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-   }
-   for(let x=w;x>=0;x-=5){
-     const nx=x/w;
-     const y=base+Math.sin(nx*5.2+phase)*amp+Math.sin(nx*9.1-phase*.7+b)*amp*.28+(h*(.09+b*.012));
-     ctx.lineTo(x,y);
-   }
-   ctx.closePath();
-   const c=palette(b);
-   const grad=ctx.createLinearGradient(0,base-amp, w,base+amp);
-   grad.addColorStop(0,`hsla(${c},100%,${dim?35:55}%,.015)`);
-   grad.addColorStop(.35,`hsla(${c},100%,${dim?48:62}%,.22)`);
-   grad.addColorStop(.7,`hsla(${(c+38)%360},100%,${dim?48:65}%,.18)`);
-   grad.addColorStop(1,`hsla(${(c+70)%360},100%,55%,.015)`);
-   ctx.fillStyle=grad;ctx.fill();
-   ctx.save();ctx.clip();
-   ctx.globalCompositeOperation='screen';ctx.lineWidth=1.2;
-   for(let k=0;k<3;k++){
-     ctx.beginPath();
-     for(let x=0;x<=w+5;x+=5){const nx=x/w;const y=base+Math.sin(nx*5.2+phase+k*.13)*amp+Math.sin(nx*9.1-phase*.7+b)*amp*.28+k*13; if(!x)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
-     ctx.strokeStyle=`hsla(${(c+k*12)%360},100%,${dim?52:70}%,${.16-k*.035})`;ctx.stroke();
-   }
-   ctx.restore();
+ bg.addColorStop(0,state.dim?'#030a17':'#0a1c3b');bg.addColorStop(1,'#02040d');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ if(state.stars){for(let i=0;i<70;i++){let x=(i*197.3+Math.sin(i*3)*25)%w,y=(i*91.7)%(h*.55),a=.12+.4*(.5+.5*Math.sin(state.t*1.5+i));ctx.fillStyle=`rgba(215,235,255,${a})`;ctx.beginPath();ctx.arc(x,y,(i%3)*.35+.55,0,Math.PI*2);ctx.fill()}}
+ if(state.sparks){for(let i=0;i<24;i++){let x=(i*113+state.t*18*(i%2?1:-1)+w*2)%w,y=h*(.25+(i*37%55)/100),a=.1+.4*(.5+.5*Math.sin(state.t*2+i));ctx.fillStyle=color(i,a,75);ctx.beginPath();ctx.arc(x,y,1+(i%3)*.5,0,Math.PI*2);ctx.fill()}}
+ if(state.mode==='waves'||state.mode==='calm'){
+  const count=state.mode==='calm'?2:state.density;
+  for(let b=0;b<count;b++){const phase=(state.t*(.72+b*.075)+b*1.12)*(state.reverse?-1:1),base=h*(.56+b*.055),amp=h*state.amp/1000*(state.mode==='calm'?.55:1);
+   ctx.beginPath();for(let x=0;x<=w+6;x+=5){const y=waveY(x,b,phase);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+   for(let x=w;x>=0;x-=5)ctx.lineTo(x,waveY(x,b,phase)+h*(.085+b*.009));ctx.closePath();
+   const c=hueFor(b),g=ctx.createLinearGradient(0,base-amp,w,base+amp);g.addColorStop(0,color(b,.01,55));g.addColorStop(.4,color(b,.12+state.glow/500,65));g.addColorStop(.72,`hsla(${(c+38)%360},100%,65%,${.08+state.glow/650})`);g.addColorStop(1,color(b,.01,55));ctx.fillStyle=g;ctx.fill();
+   ctx.save();ctx.clip();ctx.globalCompositeOperation='screen';ctx.lineWidth=1.2;for(let k=0;k<3;k++){ctx.beginPath();for(let x=0;x<=w;x+=5){let y=waveY(x,b,phase+k*.13)+k*13;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle=color(b+k,.05+state.glow/600,72);ctx.stroke()}ctx.restore();
+  }
+ }else if(state.mode==='aurora'){
+  for(let b=0;b<state.density;b++){ctx.beginPath();for(let x=0;x<=w;x+=6){let y=h*(.25+b*.055)+Math.sin(x/w*4+state.t*.7+b)*h*.075+Math.sin(x/w*8-state.t+b)*h*.025;if(!x)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.lineTo(w,h*.85);ctx.lineTo(0,h*.85);ctx.closePath();let g=ctx.createLinearGradient(0,h*.2,0,h*.9);g.addColorStop(0,color(b,.02,55));g.addColorStop(.45,color(b,.12+state.glow/600,60));g.addColorStop(1,color(b,.01,50));ctx.fillStyle=g;ctx.fill()}
+ }else if(state.mode==='horizon'){
+  let y=h*.64;let g=ctx.createLinearGradient(0,y-100,0,y+100);g.addColorStop(0,'transparent');g.addColorStop(.5,color(1,.08+state.glow/400,70));g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,y-110,w,220);ctx.beginPath();for(let x=0;x<=w;x+=4){let yy=y+Math.sin(x/w*6+state.t)*h*.045;if(!x)ctx.moveTo(x,yy);else ctx.lineTo(x,yy)}ctx.strokeStyle=color(1,.8,70);ctx.lineWidth=2;ctx.stroke()
+ }else if(state.mode==='orbit'){
+  for(let i=0;i<state.density;i++){ctx.save();ctx.translate(w/2,h*.57);ctx.rotate(state.t*(.12+i*.018)*(state.reverse?-1:1)+i*.5);ctx.beginPath();ctx.ellipse(0,0,Math.min(w,h)*(.17+i*.055),Math.min(w,h)*(.07+i*.025),0,0,Math.PI*2);ctx.strokeStyle=color(i,.12+state.glow/150,65);ctx.lineWidth=1.5;ctx.stroke();ctx.restore()}
  }
- // soft glow following the wave
- const glow=ctx.createRadialGradient(w*.5,h*.68,0,w*.5,h*.68,h*.55);
- glow.addColorStop(0,`hsla(${palette(1)},100%,55%,${dim?.035:.09})`);glow.addColorStop(1,'transparent');
- ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
- requestAnimationFrame(draw);
+ if(state.glow>0){const glow=ctx.createRadialGradient(w*.5,h*.68,0,w*.5,h*.68,h*.55);glow.addColorStop(0,color(1,state.glow/900,60));glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)}
+ raf=requestAnimationFrame(draw);
 }
 draw();
-const fa=n=>new Intl.NumberFormat('fa-IR',{minimumIntegerDigits:2}).format(n);
-let secondsOn=true,twentyFour=true,dateOn=true,starsOn=true,brightness=1,autoDimTimer=null;
-function updateClock(){const d=new Date();let hh=d.getHours();if(!twentyFour)hh=hh%12||12;const clock=$('clock');clock.innerHTML=fa(hh)+':'+fa(d.getMinutes())+(secondsOn?'<span class=\"seconds\">:'+fa(d.getSeconds())+'</span>':'');$('date').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',day:'numeric',month:'long'}).format(d)}
-updateClock();setInterval(updateClock,250);
-function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
-function togglePanel(force){$('panel').classList.toggle('open',force??!$('panel').classList.contains('open'))}
-$('menuBtn').onclick=()=>togglePanel();
-$('fullBtn').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){toast('تمام‌صفحه در این مرورگر پشتیبانی نشد')}};
-$('hideBtn').onclick=()=>{hidden=!hidden;document.body.classList.toggle('hidden-ui',hidden);togglePanel(false);toast(hidden?'کنترل‌ها مخفی شدند':'کنترل‌ها نمایش داده شدند')};
-$('motionBtn').onclick=()=>{running=!running;$('motionBtn').textContent=running?'〰 توقف موج':'▶ ادامه موج';toast(running?'حرکت موج فعال شد':'حرکت موج متوقف شد')};
-$('clockBtn').onclick=()=>{showClock=!showClock;$('clock-wrap')?.style;document.querySelector('.clock-wrap').style.display=showClock?'block':'none';$('clockBtn').textContent='◷ ساعت: '+(showClock?'روشن':'خاموش')};
-$('dateBtn').onclick=()=>{dateOn=!dateOn;$('date').style.display=dateOn?'block':'none';$('dateBtn').textContent='📅 تاریخ: '+(dateOn?'روشن':'خاموش')};
-$('secondsBtn').onclick=()=>{secondsOn=!secondsOn;updateClock();$('secondsBtn').textContent='⏱ ثانیه: '+(secondsOn?'روشن':'خاموش')};
-$('formatBtn').onclick=()=>{twentyFour=!twentyFour;updateClock();$('formatBtn').textContent=twentyFour?'🕒 قالب ۲۴ ساعته':'🕒 قالب ۱۲ ساعته'};
-$('dimBtn').onclick=()=>{dim=!dim;brightness=dim?.72:1;document.body.style.filter=`brightness(${brightness})`;$('dimBtn').textContent=dim?'☀ روشن‌ترکردن':'☾ حالت کم‌نور';toast(dim?'حالت کم‌نور فعال شد':'نور عادی فعال شد')};
-$('brightnessDown').onclick=()=>{brightness=Math.max(.35,brightness-.1);document.body.style.filter=`brightness(${brightness})`;toast('روشنایی '+Math.round(brightness*100)+'٪')};
-$('brightnessUp').onclick=()=>{brightness=Math.min(1.2,brightness+.1);document.body.style.filter=`brightness(${brightness})`;toast('روشنایی '+Math.round(brightness*100)+'٪')};
-$('waveDown').onclick=()=>{speed=Math.max(.15,speed-.15);$('speed').value=String(speed);toast('سرعت موج کمتر شد')};
-$('waveUp').onclick=()=>{speed=Math.min(2,speed+.15);$('speed').value=String(speed);toast('سرعت موج بیشتر شد')};
-$('starsBtn').onclick=()=>{starsOn=!starsOn;$('starsBtn').textContent='✦ ستاره‌ها: '+(starsOn?'روشن':'خاموش')};
-$('minimalBtn').onclick=()=>{document.querySelector('.brand').style.display='none';document.querySelector('.subtitle').style.display='none';togglePanel(false);toast('حالت مینیمال؛ برای بازگشت بازنشانی را بزن')};
-$('colorMode').onchange=e=>{mode=e.target.value;toast('رنگ موج تغییر کرد')};
-$('speed').onchange=e=>speed=Number(e.target.value);
-$('clockSize').onchange=e=>{const sizes={small:'clamp(48px,7vw,90px)',normal:'clamp(64px,11vw,142px)',large:'clamp(78px,13vw,170px)',huge:'clamp(90px,16vw,205px)'};$('clock').style.fontSize=sizes[e.target.value]};
-$('autoDim').onchange=e=>{if(autoDimTimer)clearTimeout(autoDimTimer);const mins=Number(e.target.value);if(mins){autoDimTimer=setTimeout(()=>{brightness=.55;document.body.style.filter='brightness(.55)';toast('حالت کم‌نور خودکار فعال شد')},mins*60000);toast('تایمر کم‌نورشدن تنظیم شد')}else toast('تایمر خاموش شد')};
-$('resetBtn').onclick=()=>{running=true;showClock=true;dateOn=true;secondsOn=true;twentyFour=true;dim=false;hidden=false;starsOn=true;brightness=1;mode='rainbow';speed=.8;hue=205;if(autoDimTimer)clearTimeout(autoDimTimer);document.body.classList.remove('hidden-ui');document.body.style.filter='none';document.querySelector('.clock-wrap').style.display='block';$('clock').style.fontSize='';$('date').style.display='block';document.querySelector('.brand').style.display='';document.querySelector('.subtitle').style.display='';$('motionBtn').textContent='〰 توقف موج';$('clockBtn').textContent='◷ ساعت: روشن';$('dateBtn').textContent='📅 تاریخ: روشن';$('secondsBtn').textContent='⏱ ثانیه: روشن';$('formatBtn').textContent='🕒 قالب ۲۴ ساعته';$('dimBtn').textContent='☾ حالت کم‌نور';$('starsBtn').textContent='✦ ستاره‌ها: روشن';$('colorMode').value='rainbow';$('speed').value='.8';$('clockSize').value='normal';$('autoDim').value='0';updateClock();toast('همه تنظیمات بازنشانی شد')};
-addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f')$('fullBtn').click();if(e.key.toLowerCase()==='h')$('hideBtn').click();if(e.key==='Escape')togglePanel(false);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){hue=(hue+(e.key==='ArrowRight'?25:-25)+360)%360;mode='rainbow';$('colorMode').value='rainbow';}});
-document.addEventListener('click',e=>{if(!$('panel').contains(e.target)&&e.target!==$('menuBtn')&&!hidden)togglePanel(false)});
+const fa=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(n);
+function updateClock(){const d=new Date();let hh=d.getHours();if(!state.h24)hh=hh%12||12;$('clock').innerHTML=fa(hh)+':'+fa(d.getMinutes())+(state.seconds?'<span class="seconds">:'+fa(d.getSeconds())+'</span>':'');
+ let opt={weekday:'long',year:'numeric',day:'numeric',month:'long'};if(state.dateStyle==='short')opt={year:'numeric',day:'numeric',month:'numeric'};if(state.dateStyle==='gregorian')$('date').textContent=new Intl.DateTimeFormat('en-GB',{weekday:'long',year:'numeric',day:'numeric',month:'long'}).format(d);else $('date').textContent=new Intl.DateTimeFormat('fa-IR',opt).format(d)}
+updateClock();clockTimer=setInterval(updateClock,250);
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
+function panel(open){$('panel').classList.toggle('open',open??!$('panel').classList.contains('open'))}
+function sync(){ $('clockWrap').style.display=state.showClock?'block':'none';$('date').style.display=state.showDate?'block':'none';$('status').style.display=state.showStatus?'flex':'none';$('brand').style.display=state.showBrand&&!state.minimal?'block':'none';$('subtitle').style.display=state.minimal?'none':'block';$('mainTitle').style.display=state.minimal?'none':'block';$('vignette').style.display=state.showVignette?'block':'none';document.body.style.filter=`brightness(${state.brightness/100})`; }
+function setText(){let title=$('customTitle').value.trim(),sub=$('customSubtitle').value.trim();$('mainTitle').textContent=title||' ';$('subtitle').textContent=sub||' ';toast('متن صفحه به‌روزرسانی شد')}
+function setClockSize(v){const sizes={small:'clamp(48px,7vw,95px)',normal:'clamp(65px,11vw,150px)',large:'clamp(82px,13vw,180px)',huge:'clamp(95px,16vw,220px)'};$('clock').style.fontSize=sizes[v]}
+function setClockStyle(v){let el=$('clockWrap');el.style.background=v==='glass'?'linear-gradient(135deg,#ffffff10,#ffffff03)':v==='plain'?'transparent':v==='neon'?'#06172c88':'transparent';el.style.borderColor=v==='plain'?'transparent':v==='outline'?'#ffffff65':'#ffffff20';$('clock').style.textShadow=v==='neon'?'0 0 12px var(--accent),0 0 40px var(--accent)':'0 0 34px #43baff66';}
+function reset(){Object.assign(state,{running:true,mode:'waves',palette:'rainbow',hue:205,speed:.8,amp:85,density:5,glow:65,stars:true,sparks:true,cycle:false,reverse:false,brightness:100,showClock:true,showDate:true,seconds:true,h24:true,clockSize:'normal',clockStyle:'glass',clockPosition:'center',dateStyle:'full',minimal:false,showStatus:true,showBrand:true,showVignette:true,dim:false,hidden:false});
+ clearTimeout(dimTimer);clearTimeout(hideTimer);$('sceneMode').value='waves';$('colorMode').value='rainbow';$('speed').value='.8';$('amplitude').value=85;$('density').value=5;$('glow').value=65;$('brightness').value=100;$('clockSize').value='normal';$('clockStyle').value='glass';$('clockPosition').value='center';$('dateStyle').value='full';$('autoDim').value='0';$('autoHide').value='0';$('customTitle').value='وقتی تلویزیون در حال استفاده نیست، این صفحه نمایش داده می‌شود.';$('customSubtitle').value='یک فضای آرام، با موج‌های نرم و رنگ‌های زنده.';setText();setClockSize('normal');setClockStyle('glass');$('clockWrap').style.marginTop='';$('motionBtn').textContent='Ⅱ توقف انیمیشن';$('starsBtn').textContent='✦ ستاره‌ها: روشن';$('sparkBtn').textContent='✧ ذرات نور: روشن';$('cycleBtn').textContent='🌈 چرخه رنگ: خاموش';$('directionBtn').textContent='⇄ جهت موج: عادی';$('clockBtn').textContent='◷ ساعت: روشن';$('dateBtn').textContent='📅 تاریخ: روشن';$('secondsBtn').textContent='⏱ ثانیه: روشن';$('formatBtn').textContent='🕒 قالب ۲۴ ساعته';$('statusBtn').textContent='● وضعیت: روشن';$('brandBtn').textContent='T V A R A M: روشن';$('vignetteBtn').textContent='◉ سایه کناری: روشن';$('minimalBtn').textContent='▣ حالت مینیمال';sync();updateClock();panel(false);toast('همه تنظیمات به حالت اولیه برگشت')}
+$('menuBtn').addEventListener('click',()=>panel());
+$('closeBtn').addEventListener('click',()=>panel(false));
+$('fullBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{toast('تمام‌صفحه در این مرورگر پشتیبانی نشد')}});
+$('hideBtn').addEventListener('click',()=>{state.hidden=!state.hidden;document.body.classList.toggle('hidden-ui',state.hidden);panel(false);toast(state.hidden?'دکمه‌ها مخفی شدند؛ برای نمایش دوباره صفحه را لمس کن':'دکمه‌ها نمایش داده شدند')});
+$('motionBtn').addEventListener('click',()=>{state.running=!state.running;$('motionBtn').textContent=state.running?'Ⅱ توقف انیمیشن':'▶ ادامه انیمیشن';toast(state.running?'انیمیشن ادامه یافت':'انیمیشن متوقف شد')});
+$('resetBtn').addEventListener('click',reset);
+$('minimalBtn').addEventListener('click',()=>{state.minimal=!state.minimal;sync();$('minimalBtn').textContent=state.minimal?'▣ خروج از مینیمال':'▣ حالت مینیمال'});
+$('randomBtn').addEventListener('click',()=>{const palettes=['rainbow','blue','purple','green','sunset','ice','gold','pink'];state.palette=palettes[Math.floor(Math.random()*palettes.length)];state.mode=['waves','aurora','horizon','orbit'][Math.floor(Math.random()*4)];state.amp=45+Math.random()*100;state.density=3+Math.floor(Math.random()*6);$('colorMode').value=state.palette;$('sceneMode').value=state.mode;$('amplitude').value=Math.round(state.amp);$('density').value=state.density;syncValues();toast('ترکیب تازه ساخته شد ✨')});
+$('sceneMode').addEventListener('change',e=>{state.mode=e.target.value;toast('نوع پس‌زمینه تغییر کرد')});
+$('colorMode').addEventListener('change',e=>{state.palette=e.target.value;state.cycle=false;$('cycleBtn').textContent='🌈 چرخه رنگ: خاموش'});
+$('speed').addEventListener('input',e=>{state.speed=Number(e.target.value);syncValues()});
+$('amplitude').addEventListener('input',e=>{state.amp=Number(e.target.value);syncValues()});
+$('density').addEventListener('input',e=>{state.density=Number(e.target.value);syncValues()});
+$('glow').addEventListener('input',e=>{state.glow=Number(e.target.value);syncValues()});
+function syncValues(){$('speedVal').textContent=state.speed.toFixed(2)+'×';$('ampVal').textContent=fa(state.amp)+'٪';$('densityVal').textContent=fa(state.density)+' لایه';$('glowVal').textContent=fa(state.glow)+'٪';$('brightnessVal').textContent=fa(state.brightness)+'٪'}
+$('starsBtn').addEventListener('click',()=>{state.stars=!state.stars;$('starsBtn').textContent='✦ ستاره‌ها: '+(state.stars?'روشن':'خاموش')});
+$('sparkBtn').addEventListener('click',()=>{state.sparks=!state.sparks;$('sparkBtn').textContent='✧ ذرات نور: '+(state.sparks?'روشن':'خاموش')});
+$('cycleBtn').addEventListener('click',()=>{state.cycle=!state.cycle;$('cycleBtn').textContent='🌈 چرخه رنگ: '+(state.cycle?'روشن':'خاموش')});
+$('directionBtn').addEventListener('click',()=>{state.reverse=!state.reverse;$('directionBtn').textContent='⇄ جهت موج: '+(state.reverse?'معکوس':'عادی')});
+$('clockBtn').addEventListener('click',()=>{state.showClock=!state.showClock;sync();$('clockBtn').textContent='◷ ساعت: '+(state.showClock?'روشن':'خاموش')});
+$('dateBtn').addEventListener('click',()=>{state.showDate=!state.showDate;sync();$('dateBtn').textContent='📅 تاریخ: '+(state.showDate?'روشن':'خاموش')});
+$('secondsBtn').addEventListener('click',()=>{state.seconds=!state.seconds;updateClock();$('secondsBtn').textContent='⏱ ثانیه: '+(state.seconds?'روشن':'خاموش')});
+$('formatBtn').addEventListener('click',()=>{state.h24=!state.h24;updateClock();$('formatBtn').textContent=state.h24?'🕒 قالب ۲۴ ساعته':'🕒 قالب ۱۲ ساعته'});
+$('clockSize').addEventListener('change',e=>{state.clockSize=e.target.value;setClockSize(state.clockSize)});
+$('clockStyle').addEventListener('change',e=>{state.clockStyle=e.target.value;setClockStyle(state.clockStyle)});
+$('clockPosition').addEventListener('change',e=>{state.clockPosition=e.target.value;$('clockWrap').style.marginTop=state.clockPosition==='upper'?'0':state.clockPosition==='lower'?'auto':'clamp(15px,3vh,30px)'});
+$('dateStyle').addEventListener('change',e=>{state.dateStyle=e.target.value;updateClock()});
+$('titleBtn').addEventListener('click',setText);
+$('customTitle').addEventListener('keydown',e=>{if(e.key==='Enter')setText()});
+$('customSubtitle').addEventListener('keydown',e=>{if(e.key==='Enter')setText()});
+$('statusBtn').addEventListener('click',()=>{state.showStatus=!state.showStatus;sync();$('statusBtn').textContent='● وضعیت: '+(state.showStatus?'روشن':'خاموش')});
+$('brandBtn').addEventListener('click',()=>{state.showBrand=!state.showBrand;sync();$('brandBtn').textContent='T V A R A M: '+(state.showBrand?'روشن':'خاموش')});
+$('vignetteBtn').addEventListener('click',()=>{state.showVignette=!state.showVignette;$('vignette').style.display=state.showVignette?'block':'none';$('vignetteBtn').textContent='◉ سایه کناری: '+(state.showVignette?'روشن':'خاموش')});
+$('brightness').addEventListener('input',e=>{state.brightness=Number(e.target.value);sync();syncValues()});
+$('dimBtn').addEventListener('click',()=>{state.brightness=55;$('brightness').value=55;sync();syncValues();toast('نور صفحه کم شد')});
+$('wakeBtn').addEventListener('click',()=>{state.brightness=100;$('brightness').value=100;sync();syncValues();toast('نور صفحه به حالت عادی برگشت')});
+$('autoDim').addEventListener('change',e=>{clearTimeout(dimTimer);let m=Number(e.target.value);if(m){dimTimer=setTimeout(()=>{state.brightness=55;$('brightness').value=55;sync();syncValues();toast('کم‌نورشدن خودکار فعال شد')},m*60000);toast('تایمر کم‌نورشدن تنظیم شد')}else toast('تایمر کم‌نورشدن خاموش شد')});
+$('autoHide').addEventListener('change',e=>{clearTimeout(hideTimer);let s=Number(e.target.value);if(s){hideTimer=setTimeout(()=>{state.hidden=true;document.body.classList.add('hidden-ui');panel(false);toast('کنترل‌ها به‌صورت خودکار مخفی شدند')},s*1000);toast('تایمر مخفی‌شدن تنظیم شد')}else toast('مخفی‌سازی خودکار خاموش شد')});
+function wakeUI(){if(state.hidden){state.hidden=false;document.body.classList.remove('hidden-ui');toast('کنترل‌ها برگشتند')} }
+document.addEventListener('pointerdown',e=>{if(state.hidden){wakeUI();return}if(!$('panel').contains(e.target)&&e.target!==$('menuBtn')&&!$('panel').classList.contains('open'))return;if($('panel').classList.contains('open')&&!$('panel').contains(e.target)&&e.target!==$('menuBtn'))panel(false)});
+document.addEventListener('keydown',e=>{const tag=e.target?.tagName;if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;if(e.key.toLowerCase()==='f')$('fullBtn').click();else if(e.key.toLowerCase()==='h')$('hideBtn').click();else if(e.code==='Space'){e.preventDefault();$('motionBtn').click()}else if(e.key==='Escape')panel(false);else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){state.hue=(state.hue+(e.key==='ArrowRight'?22:-22)+360)%360;state.palette='rainbow';state.cycle=false;$('colorMode').value='rainbow'}});
+sync();syncValues();
+})();
 </script>
 </body>
 </html>
