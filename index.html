@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050817">
+<title>TV آرام | صفحه محافظ تلویزیون</title>
+<style>
+:root{--accent:#36b9ff;--bg:#050817;--text:#f4f8ff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 50% 110%,#102b58 0%,#071329 42%,#030611 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.32) 100%)}
+.content{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;pointer-events:none;transition:opacity .7s}
+.brand{font-size:clamp(12px,1.3vw,17px);letter-spacing:5px;color:#b9dfff;opacity:.72;margin-bottom:26px}
+h1{font-size:clamp(25px,4.2vw,58px);line-height:1.55;margin:0 0 12px;font-weight:700;text-shadow:0 5px 35px #0b84ff55}
+.subtitle{font-size:clamp(13px,1.5vw,19px);color:#c3d6f1;opacity:.83;line-height:2}
+.clock-wrap{margin-top:24px;padding:12px 30px 16px;border:1px solid #ffffff17;border-radius:26px;background:linear-gradient(135deg,#ffffff0b,#ffffff03);backdrop-filter:blur(12px);box-shadow:0 12px 50px #0003}
+.clock{font-size:clamp(64px,11vw,142px);font-weight:300;letter-spacing:5px;line-height:1.12;text-shadow:0 0 34px #43baff66;font-variant-numeric:tabular-nums;transition:font-size .25s}
+.clock .seconds{font-size:.43em;opacity:.78;letter-spacing:2px}
+.date{font-size:clamp(13px,1.5vw,19px);color:#c4d8f3;margin-top:12px;letter-spacing:.5px}
+.clock-label{font-size:10px;letter-spacing:4px;color:#9eb9da;opacity:.7;margin-bottom:8px}
+.status{position:absolute;z-index:3;bottom:25px;left:28px;display:flex;gap:9px;align-items:center;color:#a9c5e5;font-size:11px;opacity:.7}
+.dot{width:7px;height:7px;border-radius:50%;background:#55e6ae;box-shadow:0 0 12px #55e6ae}
+.panel{position:absolute;z-index:5;top:18px;right:18px;width:min(330px,calc(100vw - 36px));padding:17px;border:1px solid #ffffff20;border-radius:20px;background:#071326c9;backdrop-filter:blur(22px);box-shadow:0 15px 50px #0007;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.35s}
+.panel.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.panel h2{font-size:15px;margin:0 0 14px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button,select{font:inherit;color:#eaf5ff;background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;padding:11px 9px;cursor:pointer;transition:.2s}
+button:hover,select:hover{background:#ffffff20;border-color:#65c7ff88;transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(120deg,#0879db,#5147db);border:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;font-size:12px;color:#c3d6f1}
+select{padding:8px;max-width:145px}
+.hint{font-size:10px;line-height:1.8;color:#8da8c8;margin-top:13px}
+.menu{position:absolute;z-index:6;top:18px;left:18px;border-radius:50%;width:44px;height:44px;padding:0;font-size:19px;background:#07132688;backdrop-filter:blur(15px)}
+.toast{position:absolute;z-index:8;bottom:25px;right:50%;transform:translate(50%,20px);padding:10px 16px;border-radius:30px;background:#071326e8;border:1px solid #ffffff22;font-size:12px;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(50%,0)}
+.hidden-ui .content,.hidden-ui .status,.hidden-ui .menu{opacity:0}
+.hidden-ui .panel{opacity:0;pointer-events:none}
+@media(max-width:600px){.panel{top:70px;right:12px}.menu{top:12px;left:12px}.status{bottom:13px;left:13px}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas><div class="vignette"></div>
+<main class="content" id="content">
+  <div class="brand">T V &nbsp; A R A M</div>
+  <h1>وقتی تلویزیون در حال استفاده نیست،<br>این صفحه نمایش داده می‌شود.</h1>
+  <div class="subtitle">برای آرامش تصویر و کاهش نمایش ثابت، موج‌ها همیشه در حرکت‌اند.</div>
+  <div class="clock-wrap"><div class="clock-label">LOCAL TIME</div><div class="clock" id="clock">۰۰:۰۰</div><div class="date" id="date"></div></div>
+</main>
+<button class="menu" id="menuBtn" aria-label="تنظیمات">☰</button>
+<section class="panel" id="panel">
+  <h2>⚙️ مرکز کنترل TV آرام</h2>
+  <div class="controls">
+    <button class="primary" id="fullBtn">⛶ تمام‌صفحه</button>
+    <button id="hideBtn">◉ مخفی‌کردن کنترل‌ها</button>
+    <button id="motionBtn">〰 توقف موج</button>
+    <button id="clockBtn">◷ ساعت: روشن</button>
+    <button id="dateBtn">📅 تاریخ: روشن</button>
+    <button id="secondsBtn">⏱ ثانیه: روشن</button>
+    <button id="formatBtn">🕒 قالب ۲۴ ساعته</button>
+    <button id="dimBtn">☾ حالت کم‌نور</button>
+    <button id="brightnessDown">🔅 نور کمتر</button>
+    <button id="brightnessUp">🔆 نور بیشتر</button>
+    <button id="waveDown">〰 موج آرام‌تر</button>
+    <button id="waveUp">〰 موج سریع‌تر</button>
+    <button id="starsBtn">✦ ستاره‌ها: روشن</button>
+    <button id="minimalBtn">▣ حالت مینیمال</button>
+    <button id="resetBtn">↺ بازنشانی همه</button>
+  </div>
+  <div class="row"><label for="colorMode">رنگ موج</label><select id="colorMode"><option value="rainbow">رنگین‌کمانی 🌈</option><option value="blue">آبی PS 💙</option><option value="purple">بنفش 💜</option><option value="green">سبز 💚</option><option value="sunset">غروب 🌅</option><option value="ice">یخی 🧊</option><option value="gold">طلایی ✨</option></select></div>
+  <div class="row"><label for="speed">سرعت موج</label><select id="speed"><option value=".25">خیلی خیلی آرام</option><option value=".45">خیلی آرام</option><option value=".8" selected>متعادل</option><option value="1.25">سریع</option><option value="1.8">خیلی سریع</option></select></div>
+  <div class="row"><label for="clockSize">اندازه ساعت</label><select id="clockSize"><option value="small">کوچک</option><option value="normal" selected>معمولی</option><option value="large">بزرگ</option><option value="huge">خیلی بزرگ</option></select></div>
+  <div class="row"><label for="autoDim">تایمر کم‌نورشدن</label><select id="autoDim"><option value="0">خاموش</option><option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="60">۱ ساعت</option></select></div>
+  <div class="hint">کلیدها: F تمام‌صفحه · H مخفی‌کردن کنترل‌ها · جهت چپ و راست تغییر رنگ. این صفحه محافظ نرم‌افزاری است و جایگزین تنظیمات محافظ صفحهٔ خود تلویزیون نیست.</div>
+</section>
+<div class="status"><span class="dot"></span><span>حالت محافظ صفحه فعال است</span></div>
+<div class="toast" id="toast"></div>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+let w=0,h=0,t=0,running=true,showClock=true,dim=false,hue=205,speed=.8,mode='rainbow',hidden=false;
+const $=id=>document.getElementById(id);
+function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',resize);resize();
+function palette(i){
+ if(mode==='blue')return 195+i*16;
+ if(mode==='purple')return 255+i*13;
+ if(mode==='green')return 115+i*15;
+ if(mode==='sunset')return 15+i*35;
+ if(mode==='ice')return 175+i*17;
+ if(mode==='gold')return 38+i*9;
+ return (hue+i*48)%360;
+}
+function draw(){
+ if(running)t+=.008*speed;
+ ctx.clearRect(0,0,w,h);
+ const bg=ctx.createRadialGradient(w*.5,h*.75,0,w*.5,h*.5,Math.max(w,h)*.8);
+ bg.addColorStop(0,dim?'#071225':'#0a1c3b');bg.addColorStop(1,'#02040d');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ if(starsOn){for(let i=0;i<42;i++){const x=((i*197.3)%w),y=((i*91.7)%Math.max(1,h*.52));const a=.15+.35*(.5+.5*Math.sin(t*1.8+i));ctx.fillStyle=`rgba(210,230,255,${a})`;ctx.beginPath();ctx.arc(x,y,(i%3)*.35+.55,0,Math.PI*2);ctx.fill()}}
+ // Several flowing, overlapping PS-inspired ribbons
+ const bands=5;
+ for(let b=0;b<bands;b++){
+   const base=h*(.57+b*.075),amp=h*(.075+b*.012),phase=t*(.72+b*.075)+b*1.12;
+   ctx.beginPath();
+   for(let x=0;x<=w+8;x+=5){
+     const nx=x/w;
+     const y=base+Math.sin(nx*5.2+phase)*amp+Math.sin(nx*9.1-phase*.7+b)*amp*.28;
+     if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   }
+   for(let x=w;x>=0;x-=5){
+     const nx=x/w;
+     const y=base+Math.sin(nx*5.2+phase)*amp+Math.sin(nx*9.1-phase*.7+b)*amp*.28+(h*(.09+b*.012));
+     ctx.lineTo(x,y);
+   }
+   ctx.closePath();
+   const c=palette(b);
+   const grad=ctx.createLinearGradient(0,base-amp, w,base+amp);
+   grad.addColorStop(0,`hsla(${c},100%,${dim?35:55}%,.015)`);
+   grad.addColorStop(.35,`hsla(${c},100%,${dim?48:62}%,.22)`);
+   grad.addColorStop(.7,`hsla(${(c+38)%360},100%,${dim?48:65}%,.18)`);
+   grad.addColorStop(1,`hsla(${(c+70)%360},100%,55%,.015)`);
+   ctx.fillStyle=grad;ctx.fill();
+   ctx.save();ctx.clip();
+   ctx.globalCompositeOperation='screen';ctx.lineWidth=1.2;
+   for(let k=0;k<3;k++){
+     ctx.beginPath();
+     for(let x=0;x<=w+5;x+=5){const nx=x/w;const y=base+Math.sin(nx*5.2+phase+k*.13)*amp+Math.sin(nx*9.1-phase*.7+b)*amp*.28+k*13; if(!x)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+     ctx.strokeStyle=`hsla(${(c+k*12)%360},100%,${dim?52:70}%,${.16-k*.035})`;ctx.stroke();
+   }
+   ctx.restore();
+ }
+ // soft glow following the wave
+ const glow=ctx.createRadialGradient(w*.5,h*.68,0,w*.5,h*.68,h*.55);
+ glow.addColorStop(0,`hsla(${palette(1)},100%,55%,${dim?.035:.09})`);glow.addColorStop(1,'transparent');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ requestAnimationFrame(draw);
+}
+draw();
+const fa=n=>new Intl.NumberFormat('fa-IR',{minimumIntegerDigits:2}).format(n);
+let secondsOn=true,twentyFour=true,dateOn=true,starsOn=true,brightness=1,autoDimTimer=null;
+function updateClock(){const d=new Date();let hh=d.getHours();if(!twentyFour)hh=hh%12||12;const clock=$('clock');clock.innerHTML=fa(hh)+':'+fa(d.getMinutes())+(secondsOn?'<span class=\"seconds\">:'+fa(d.getSeconds())+'</span>':'');$('date').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',year:'numeric',day:'numeric',month:'long'}).format(d)}
+updateClock();setInterval(updateClock,250);
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+function togglePanel(force){$('panel').classList.toggle('open',force??!$('panel').classList.contains('open'))}
+$('menuBtn').onclick=()=>togglePanel();
+$('fullBtn').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){toast('تمام‌صفحه در این مرورگر پشتیبانی نشد')}};
+$('hideBtn').onclick=()=>{hidden=!hidden;document.body.classList.toggle('hidden-ui',hidden);togglePanel(false);toast(hidden?'کنترل‌ها مخفی شدند':'کنترل‌ها نمایش داده شدند')};
+$('motionBtn').onclick=()=>{running=!running;$('motionBtn').textContent=running?'〰 توقف موج':'▶ ادامه موج';toast(running?'حرکت موج فعال شد':'حرکت موج متوقف شد')};
+$('clockBtn').onclick=()=>{showClock=!showClock;$('clock-wrap')?.style;document.querySelector('.clock-wrap').style.display=showClock?'block':'none';$('clockBtn').textContent='◷ ساعت: '+(showClock?'روشن':'خاموش')};
+$('dateBtn').onclick=()=>{dateOn=!dateOn;$('date').style.display=dateOn?'block':'none';$('dateBtn').textContent='📅 تاریخ: '+(dateOn?'روشن':'خاموش')};
+$('secondsBtn').onclick=()=>{secondsOn=!secondsOn;updateClock();$('secondsBtn').textContent='⏱ ثانیه: '+(secondsOn?'روشن':'خاموش')};
+$('formatBtn').onclick=()=>{twentyFour=!twentyFour;updateClock();$('formatBtn').textContent=twentyFour?'🕒 قالب ۲۴ ساعته':'🕒 قالب ۱۲ ساعته'};
+$('dimBtn').onclick=()=>{dim=!dim;brightness=dim?.72:1;document.body.style.filter=`brightness(${brightness})`;$('dimBtn').textContent=dim?'☀ روشن‌ترکردن':'☾ حالت کم‌نور';toast(dim?'حالت کم‌نور فعال شد':'نور عادی فعال شد')};
+$('brightnessDown').onclick=()=>{brightness=Math.max(.35,brightness-.1);document.body.style.filter=`brightness(${brightness})`;toast('روشنایی '+Math.round(brightness*100)+'٪')};
+$('brightnessUp').onclick=()=>{brightness=Math.min(1.2,brightness+.1);document.body.style.filter=`brightness(${brightness})`;toast('روشنایی '+Math.round(brightness*100)+'٪')};
+$('waveDown').onclick=()=>{speed=Math.max(.15,speed-.15);$('speed').value=String(speed);toast('سرعت موج کمتر شد')};
+$('waveUp').onclick=()=>{speed=Math.min(2,speed+.15);$('speed').value=String(speed);toast('سرعت موج بیشتر شد')};
+$('starsBtn').onclick=()=>{starsOn=!starsOn;$('starsBtn').textContent='✦ ستاره‌ها: '+(starsOn?'روشن':'خاموش')};
+$('minimalBtn').onclick=()=>{document.querySelector('.brand').style.display='none';document.querySelector('.subtitle').style.display='none';togglePanel(false);toast('حالت مینیمال؛ برای بازگشت بازنشانی را بزن')};
+$('colorMode').onchange=e=>{mode=e.target.value;toast('رنگ موج تغییر کرد')};
+$('speed').onchange=e=>speed=Number(e.target.value);
+$('clockSize').onchange=e=>{const sizes={small:'clamp(48px,7vw,90px)',normal:'clamp(64px,11vw,142px)',large:'clamp(78px,13vw,170px)',huge:'clamp(90px,16vw,205px)'};$('clock').style.fontSize=sizes[e.target.value]};
+$('autoDim').onchange=e=>{if(autoDimTimer)clearTimeout(autoDimTimer);const mins=Number(e.target.value);if(mins){autoDimTimer=setTimeout(()=>{brightness=.55;document.body.style.filter='brightness(.55)';toast('حالت کم‌نور خودکار فعال شد')},mins*60000);toast('تایمر کم‌نورشدن تنظیم شد')}else toast('تایمر خاموش شد')};
+$('resetBtn').onclick=()=>{running=true;showClock=true;dateOn=true;secondsOn=true;twentyFour=true;dim=false;hidden=false;starsOn=true;brightness=1;mode='rainbow';speed=.8;hue=205;if(autoDimTimer)clearTimeout(autoDimTimer);document.body.classList.remove('hidden-ui');document.body.style.filter='none';document.querySelector('.clock-wrap').style.display='block';$('clock').style.fontSize='';$('date').style.display='block';document.querySelector('.brand').style.display='';document.querySelector('.subtitle').style.display='';$('motionBtn').textContent='〰 توقف موج';$('clockBtn').textContent='◷ ساعت: روشن';$('dateBtn').textContent='📅 تاریخ: روشن';$('secondsBtn').textContent='⏱ ثانیه: روشن';$('formatBtn').textContent='🕒 قالب ۲۴ ساعته';$('dimBtn').textContent='☾ حالت کم‌نور';$('starsBtn').textContent='✦ ستاره‌ها: روشن';$('colorMode').value='rainbow';$('speed').value='.8';$('clockSize').value='normal';$('autoDim').value='0';updateClock();toast('همه تنظیمات بازنشانی شد')};
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f')$('fullBtn').click();if(e.key.toLowerCase()==='h')$('hideBtn').click();if(e.key==='Escape')togglePanel(false);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){hue=(hue+(e.key==='ArrowRight'?25:-25)+360)%360;mode='rainbow';$('colorMode').value='rainbow';}});
+document.addEventListener('click',e=>{if(!$('panel').contains(e.target)&&e.target!==$('menuBtn')&&!hidden)togglePanel(false)});
+</script>
+</body>
+</html>
